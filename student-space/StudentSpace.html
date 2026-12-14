@@ -97,8 +97,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Persistent Prototype Disclaimer Banner -->
     <div role="region" aria-label="Prototype disclaimer" data-component-id="banner-info" data-component-type="banner" data-component-variant="warning" class="bg-banner-bg text-on-banner px-gutter-lg py-gutter-sm border-b border-outline flex items-center justify-center text-center">
-      <p class="font-mono text-mono-sm text-on-banner" data-design-text-token="mono-sm">
-        PROTOTYPE SHELL — SIMULATED SAMPLE DATA ONLY
+      <p id="simulated-banner-top" class="font-mono text-mono-sm text-on-banner" data-design-text-token="mono-sm">
+        SIMULATED SAMPLE DATA ONLY — Not real school or student records.
       </p>
     </div>
 
@@ -129,125 +129,254 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
           Student Space
         </h1>
-        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Grade band tap selector">
-          <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" onclick="selectStudentBand('1-3', this)" class="student-pill inline-flex items-center justify-center min-h-touch-min px-gutter-lg py-gutter-sm rounded-full bg-surface-card text-on-surface font-label text-label-lg border border-outline-strong transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-indigo">
-            <span data-design-text-token="label-lg">Grades 1–3</span>
-          </button>
-          <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="true" onclick="selectStudentBand('4-6', this)" class="student-pill inline-flex items-center justify-center min-h-touch-min px-gutter-lg py-gutter-sm rounded-full bg-warm-indigo text-on-warm-indigo font-label text-label-lg border border-warm-indigo transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-indigo">
-            <span data-design-text-token="label-lg">Grades 4–6</span>
-          </button>
-          <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" onclick="selectStudentBand('7-10', this)" class="student-pill inline-flex items-center justify-center min-h-touch-min px-gutter-lg py-gutter-sm rounded-full bg-surface-card text-on-surface font-label text-label-lg border border-outline-strong transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-indigo">
-            <span data-design-text-token="label-lg">Grades 7–10</span>
-          </button>
-        </div>
+        <div id="student-grade-pills" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Grade band tap selector"></div>
       </section>
 
-      <!-- Anonymous Voice Activity Module (Simulated) -->
-      <section aria-label="Anonymous voice activity" class="flex flex-col gap-gutter-lg">
+      <!-- Today's Activity Preview -->
+      <section aria-label="Today's activity preview" class="flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
+          Today&#39;s Activity Preview
+        </h2>
+        <div id="student-activity-preview"></div>
+      </section>
 
-        <!-- Prompt Card -->
-        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline-strong rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-          <header class="flex flex-col gap-gutter-xs">
-            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
-              Today&#39;s Story Prompt (Simulated Audio)
-            </h2>
-            <p id="prompt-text" class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
-              “Did everyone in your zone get a turn to play today?”
-            </p>
-          </header>
-          <footer>
-            <button id="play-prompt-btn" type="button" onclick="toggleAudioPrompt()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-touch-min px-gutter-xl py-gutter-md rounded bg-warm-indigo text-on-warm-indigo font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-indigo focus-visible:ring-offset-2">
-              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">volume_up</span>
-              <span id="play-prompt-label" data-design-text-token="label-lg">Play Audio Prompt</span>
-            </button>
-          </footer>
-        </article>
-
-        <!-- Anonymous Reflection Section -->
-        <div class="flex flex-col gap-gutter-md">
-          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
-            Anonymous Reflections (Simulated)
-          </h2>
-
-          <!-- Clip #1 -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
-            <div class="flex items-center justify-between gap-gutter-md">
-              <span class="font-label text-label-md text-warm-indigo" data-design-text-token="label-md">
-                Simulated Anonymous Clip #1
-              </span>
-              <button type="button" aria-label="Play Simulated Anonymous Clip 1" onclick="toggleClip(this)" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center min-h-touch-min min-w-touch-min rounded-full bg-warm-indigo-tint text-on-warm-indigo-tint border border-outline transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-indigo">
-                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">play_arrow</span>
-              </button>
-            </div>
-            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
-              “Because we had 4 small games, nobody got left standing on the side.”
-            </p>
-          </article>
-
-          <!-- Clip #2 -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
-            <div class="flex items-center justify-between gap-gutter-md">
-              <span class="font-label text-label-md text-warm-indigo" data-design-text-token="label-md">
-                Simulated Anonymous Clip #2
-              </span>
-              <button type="button" aria-label="Play Simulated Anonymous Clip 2" onclick="toggleClip(this)" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center min-h-touch-min min-w-touch-min rounded-full bg-warm-indigo-tint text-on-warm-indigo-tint border border-outline transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-indigo">
-                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">play_arrow</span>
-              </button>
-            </div>
-            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
-              “I liked hopping on one leg in Lagori—even the quietest kids in my group got three turns.”
-            </p>
-          </article>
-        </div>
-
-        <!-- Large Tap to Simulate Voice Reaction Button -->
-        <button id="voice-reaction-btn" type="button" onclick="simulateVoiceReaction()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-touch-min px-gutter-xl py-gutter-lg rounded-md bg-warm-indigo text-on-warm-indigo font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-indigo focus-visible:ring-offset-2">
-          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">mic</span>
-          <span id="voice-reaction-label" data-design-text-token="label-lg">Tap to Simulate Voice Reaction</span>
-        </button>
-
+      <!-- Anonymous Voice Module & Tap-Only Check-In (Strictly zero name/ID inputs) -->
+      <section aria-label="Anonymous voice module and check-in" class="flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
+          Anonymous Voice &amp; Check-In
+        </h2>
+        <article id="student-checkin-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline-strong rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md"></article>
+        <div id="student-voice-clips" class="flex flex-col gap-gutter-sm"></div>
       </section>
 
     </main>
+
+    <!-- Footer Simulation Badge -->
+    <footer class="bg-banner-bg text-on-banner px-gutter-lg py-gutter-sm border-t border-outline text-center">
+      <p id="simulated-banner-footer" class="font-mono text-mono-sm text-on-banner" data-design-text-token="mono-sm"></p>
+    </footer>
   </div>
 
-  <script>
-    const promptsByBand = {
-      '1-3': '"Did you get a turn to jump on your own number grid today?"',
-      '4-6': '"Did everyone in your zone get a turn to play today?"',
-      '7-10': '"How did your team make sure quieter classmates got a turn today?"'
-    };
+  <script type="module">
+    import { getRoleFlowPayload, SIMULATED_RECORDS } from "../src/data/simulatedData.js";
 
-    function selectStudentBand(band, btn) {
-      document.querySelectorAll('.student-pill').forEach(p => {
-        const active = p === btn;
-        p.setAttribute('aria-pressed', active ? 'true' : 'false');
-        p.className = active
-          ? 'student-pill inline-flex items-center justify-center min-h-touch-min px-gutter-lg py-gutter-sm rounded-full bg-warm-indigo text-on-warm-indigo font-label text-label-lg border border-warm-indigo transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-indigo'
-          : 'student-pill inline-flex items-center justify-center min-h-touch-min px-gutter-lg py-gutter-sm rounded-full bg-surface-card text-on-surface font-label text-label-lg border border-outline-strong transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-indigo';
+    let selectedBandId = "4-6";
+    let selectedOption = null;
+    let playingPrompt = false;
+    const playingClips = new Set();
+
+    const tapOptions = [
+      "Felt included",
+      "Had fun",
+      "Got my turns",
+      "Needed a break",
+    ];
+
+    const topBanner = document.getElementById("simulated-banner-top");
+    const footerBanner = document.getElementById("simulated-banner-footer");
+    if (topBanner) topBanner.textContent = SIMULATED_RECORDS.metadata.disclaimer;
+    if (footerBanner) footerBanner.textContent = SIMULATED_RECORDS.metadata.disclaimer;
+
+    function createEl(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function renderStudentView() {
+      const payload = getRoleFlowPayload("student", selectedBandId);
+
+      // 1. Grade Band Tap Selector
+      const pillsContainer = document.getElementById("student-grade-pills");
+      pillsContainer.innerHTML = "";
+      payload.gradeBands.forEach((band) => {
+        const isActive = band.id === selectedBandId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("data-grade", band.id);
+        btn.setAttribute("aria-pressed", String(isActive));
+        btn.className = isActive
+          ? "student-pill inline-flex items-center justify-center min-h-touch-min px-gutter-md py-gutter-sm rounded-full bg-warm-indigo text-on-warm-indigo font-label text-label-md border border-warm-indigo transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-indigo"
+          : "student-pill inline-flex items-center justify-center min-h-touch-min px-gutter-md py-gutter-sm rounded-full bg-surface-card text-on-surface font-label text-label-md border border-outline-strong transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-indigo";
+        btn.textContent = `Grades ${band.id}`;
+        btn.addEventListener("click", () => {
+          selectedBandId = band.id;
+          selectedOption = null;
+          playingPrompt = false;
+          playingClips.clear();
+          renderStudentView();
+        });
+        pillsContainer.appendChild(btn);
       });
-      document.getElementById('prompt-text').textContent = promptsByBand[band];
+
+      // 2. Today's Activity Preview
+      const previewEl = document.getElementById("student-activity-preview");
+      previewEl.innerHTML = "";
+      const act = payload.todayActivityPreview;
+      if (act) {
+        const card = createEl(
+          "article",
+          "bg-surface-card border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm"
+        );
+        const header = createEl("header", "flex flex-col gap-gutter-xs");
+        header.appendChild(createEl("h3", "font-title text-title-lg text-on-surface", act.title));
+        header.appendChild(
+          createEl(
+            "p",
+            "font-label text-label-md text-warm-indigo",
+            `${act.environment} • ${act.setupTimeMins} min setup`
+          )
+        );
+        card.appendChild(header);
+
+        card.appendChild(
+          createEl(
+            "p",
+            "font-mono text-mono-sm bg-warm-indigo-tint text-on-warm-indigo-tint px-gutter-sm py-gutter-xs rounded self-start",
+            `Equipment: ${act.equipment}`
+          )
+        );
+        card.appendChild(
+          createEl("p", "font-body text-body-md text-on-surface-muted", act.inclusionRule)
+        );
+        previewEl.appendChild(card);
+      }
+
+      // 3. Anonymous Wellbeing Voice Module + Tap-Only Check-In
+      const checkInCard = document.getElementById("student-checkin-card");
+      checkInCard.innerHTML = "";
+      const clipsContainer = document.getElementById("student-voice-clips");
+      clipsContainer.innerHTML = "";
+
+      const mod = payload.wellbeingModule;
+      if (mod) {
+        const header = createEl("header", "flex flex-col gap-gutter-xs");
+        header.appendChild(createEl("h3", "font-title text-title-lg text-on-surface", mod.title));
+        header.appendChild(
+          createEl("p", "font-label text-label-md text-warm-indigo", `SEL Skill: ${mod.selSkill}`)
+        );
+        header.appendChild(
+          createEl("p", "font-body text-body-lg text-on-surface text-pretty", mod.simulatedPrompt)
+        );
+        checkInCard.appendChild(header);
+
+        // Simulated Audio Prompt Button
+        const audioBtn = document.createElement("button");
+        audioBtn.type = "button";
+        audioBtn.className = "w-full inline-flex items-center justify-center gap-gutter-sm min-h-touch-min px-gutter-xl py-gutter-md rounded bg-warm-indigo text-on-warm-indigo font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-indigo";
+        const audioIcon = createEl("span", "material-symbols-outlined text-[22px]", playingPrompt ? "pause" : "volume_up");
+        audioIcon.setAttribute("aria-hidden", "true");
+        audioBtn.appendChild(audioIcon);
+        audioBtn.appendChild(
+          createEl("span", "", playingPrompt ? "Playing Simulated Audio Prompt..." : "Play Audio Prompt")
+        );
+        audioBtn.addEventListener("click", () => {
+          playingPrompt = !playingPrompt;
+          renderStudentView();
+        });
+        checkInCard.appendChild(audioBtn);
+
+        // Tap-Only Check-In Options
+        const optionsGrid = createEl("div", "grid grid-cols-1 gap-gutter-sm border-t border-outline pt-gutter-sm");
+        optionsGrid.setAttribute("role", "group");
+        optionsGrid.setAttribute("aria-label", "Anonymous tap-only check-in choices");
+        optionsGrid.appendChild(
+          createEl("p", "font-label text-label-md text-on-surface-muted", "Tap how you felt (no name or ID needed):")
+        );
+
+        tapOptions.forEach((optionText) => {
+          const isSelected = selectedOption === optionText;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", String(isSelected));
+          btn.className = isSelected
+            ? "w-full inline-flex items-center justify-between gap-gutter-sm min-h-touch-min px-gutter-lg py-gutter-md rounded-md bg-warm-indigo text-on-warm-indigo font-label text-label-lg border border-warm-indigo shadow-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-indigo"
+            : "w-full inline-flex items-center justify-between gap-gutter-sm min-h-touch-min px-gutter-lg py-gutter-md rounded-md bg-surface-card text-on-surface font-label text-label-lg border border-outline-strong shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-indigo";
+
+          btn.appendChild(createEl("span", "", optionText));
+          const icon = createEl("span", "material-symbols-outlined text-[20px]", isSelected ? "check_circle" : "touch_app");
+          icon.setAttribute("aria-hidden", "true");
+          btn.appendChild(icon);
+
+          btn.addEventListener("click", () => {
+            selectedOption = optionText;
+            renderStudentView();
+          });
+          optionsGrid.appendChild(btn);
+        });
+        checkInCard.appendChild(optionsGrid);
+
+        if (selectedOption) {
+          const confirmBox = createEl(
+            "div",
+            "bg-success-tint text-on-success-tint border border-outline rounded p-gutter-md flex items-center gap-gutter-sm"
+          );
+          confirmBox.setAttribute("role", "status");
+          const checkIcon = createEl("span", "material-symbols-outlined text-[20px] shrink-0", "verified_user");
+          checkIcon.setAttribute("aria-hidden", "true");
+          confirmBox.appendChild(checkIcon);
+          confirmBox.appendChild(
+            createEl(
+              "p",
+              "font-label text-label-md",
+              `Recorded anonymously (simulated): "${selectedOption}" — Zero personal details saved.`
+            )
+          );
+          checkInCard.appendChild(confirmBox);
+        }
+
+        checkInCard.appendChild(
+          createEl(
+            "p",
+            "font-mono text-mono-sm text-on-surface-muted",
+            `isAnonymous: ${mod.isAnonymous} • asksForPersonalDetails: ${payload.asksForPersonalDetails}`
+          )
+        );
+
+        // Simulated Anonymous Voice Clips
+        if (mod.simulatedVoiceClips && mod.simulatedVoiceClips.length > 0) {
+          clipsContainer.appendChild(
+            createEl("h3", "font-label text-label-md text-on-surface-muted mt-gutter-xs", "Simulated Anonymous Voice Reflections")
+          );
+          mod.simulatedVoiceClips.forEach((clip) => {
+            const isPlaying = playingClips.has(clip.clipId);
+            const card = createEl(
+              "article",
+              "bg-surface-card border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm"
+            );
+            const topRow = createEl("div", "flex items-center justify-between gap-gutter-md");
+            topRow.appendChild(
+              createEl("span", "font-label text-label-md text-warm-indigo", `${clip.label} (${clip.durationSec}s)`)
+            );
+            const playBtn = document.createElement("button");
+            playBtn.type = "button";
+            playBtn.setAttribute("aria-label", `${isPlaying ? "Pause" : "Play"} ${clip.label}`);
+            playBtn.className = "inline-flex items-center justify-center min-h-touch-min min-w-touch-min rounded-full bg-warm-indigo-tint text-on-warm-indigo-tint border border-outline transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-indigo";
+            const pIcon = createEl("span", "material-symbols-outlined text-[24px]", isPlaying ? "pause" : "play_arrow");
+            pIcon.setAttribute("aria-hidden", "true");
+            playBtn.appendChild(pIcon);
+            playBtn.addEventListener("click", () => {
+              if (playingClips.has(clip.clipId)) {
+                playingClips.delete(clip.clipId);
+              } else {
+                playingClips.add(clip.clipId);
+              }
+              renderStudentView();
+            });
+            topRow.appendChild(playBtn);
+            card.appendChild(topRow);
+
+            card.appendChild(
+              createEl("p", "font-body text-body-md text-on-surface text-pretty", `“${clip.transcript}”`)
+            );
+            clipsContainer.appendChild(card);
+          });
+        }
+      }
     }
 
-    function toggleAudioPrompt() {
-      const label = document.getElementById('play-prompt-label');
-      label.textContent = label.textContent === 'Play Audio Prompt'
-        ? 'Playing Simulated Audio Prompt...'
-        : 'Play Audio Prompt';
-    }
-
-    function toggleClip(btn) {
-      const icon = btn.querySelector('.material-symbols-outlined');
-      icon.textContent = icon.textContent.trim() === 'play_arrow' ? 'pause' : 'play_arrow';
-    }
-
-    function simulateVoiceReaction() {
-      const btn = document.getElementById('voice-reaction-btn');
-      const label = document.getElementById('voice-reaction-label');
-      label.textContent = 'Simulated Voice Reaction Recorded (Anonymous)';
-      btn.classList.remove('bg-warm-indigo', 'text-on-warm-indigo');
-      btn.classList.add('bg-success', 'text-on-success');
-    }
+    renderStudentView();
   </script>
 
 

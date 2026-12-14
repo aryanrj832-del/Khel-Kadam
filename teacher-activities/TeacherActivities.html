@@ -37,6 +37,10 @@ globalThis.tailwind.config = {
         'on-success': '#FFFFFF',
         'success-tint': '#DCFCE7',
         'on-success-tint': '#14532D',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FEE2E2',
+        'on-error-tint': '#7F1D1D',
       },
       borderRadius: {
         'sm': '4px',
@@ -97,8 +101,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Persistent Prototype Disclaimer Banner -->
     <div role="region" aria-label="Prototype disclaimer" data-component-id="banner-info" data-component-type="banner" data-component-variant="warning" class="bg-banner-bg text-on-banner px-gutter-lg py-gutter-sm border-b border-outline flex items-center justify-center text-center">
-      <p class="font-mono text-mono-sm text-on-banner" data-design-text-token="mono-sm">
-        PROTOTYPE SHELL — SIMULATED SAMPLE DATA ONLY
+      <p id="simulated-banner-top" class="font-mono text-mono-sm text-on-banner" data-design-text-token="mono-sm">
+        PROTOTYPE SHELL — SIMULATED SAMPLE DATA ONLY — Not real school or student records.
       </p>
     </div>
 
@@ -124,176 +128,715 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             Logged in as: Demo Class Teacher — Govt School, Bengaluru [Simulated]
           </p>
         </div>
-        <button id="demo-signin-btn" type="button" onclick="toggleDemoSignIn()" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-touch-min px-gutter-lg py-gutter-sm rounded bg-surface-card text-on-surface font-label text-label-md border border-outline-strong shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+        <button id="demo-signin-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-touch-min px-gutter-lg py-gutter-sm rounded bg-surface-card text-on-surface font-label text-label-md border border-outline-strong shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
           <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">verified_user</span>
           <span id="demo-signin-label" data-design-text-token="label-md">Simulated Demo Sign-In Active (Tap to Refresh)</span>
         </button>
       </section>
+
+      <!-- Teacher Portal Sub-Navigation Tabs (min-height 48px) -->
+      <nav aria-label="Teacher portal sections" class="grid grid-cols-2 gap-gutter-sm" role="tablist">
+        <button id="tab-zoned-activities" type="button" role="tab" aria-selected="true" aria-controls="panel-zoned-activities" class="min-h-touch-min px-gutter-md py-gutter-sm rounded-md bg-on-surface text-surface-card font-label text-label-md border border-on-surface shadow-sm inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sports_kabaddi</span>
+          <span>Zoned Activities</span>
+        </button>
+        <button id="tab-equity-check" type="button" role="tab" aria-selected="false" aria-controls="panel-equity-check" class="min-h-touch-min px-gutter-md py-gutter-sm rounded-md bg-surface-card text-on-surface font-label text-label-md border border-outline-strong shadow-sm inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+          <span>Equity Check Form</span>
+        </button>
+      </nav>
+
+      <!-- Tab Panel 1: Zoned Activities (Existing View) -->
+      <div id="panel-zoned-activities" role="tabpanel" aria-labelledby="tab-zoned-activities" class="flex flex-col gap-gutter-xl">
 
       <!-- Grade Band Selector Pills -->
       <section aria-label="Grade band filter" class="flex flex-col gap-gutter-sm">
         <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
           Activities &amp; Participation
         </h1>
-        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Select grade band">
-          <button type="button" data-grade="1-3" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" onclick="selectGradeBand('1-3', this)" class="grade-pill inline-flex items-center justify-center min-h-touch-min px-gutter-lg py-gutter-sm rounded-full bg-surface-card text-on-surface font-label text-label-lg border border-outline-strong transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
-            <span data-design-text-token="label-lg">Grades 1–3</span>
-          </button>
-          <button type="button" data-grade="4-6" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" onclick="selectGradeBand('4-6', this)" class="grade-pill inline-flex items-center justify-center min-h-touch-min px-gutter-lg py-gutter-sm rounded-full bg-surface-card text-on-surface font-label text-label-lg border border-outline-strong transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
-            <span data-design-text-token="label-lg">Grades 4–6</span>
-          </button>
-          <button type="button" data-grade="7-10" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" onclick="selectGradeBand('7-10', this)" class="grade-pill inline-flex items-center justify-center min-h-touch-min px-gutter-lg py-gutter-sm rounded-full bg-surface-card text-on-surface font-label text-label-lg border border-outline-strong transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
-            <span data-design-text-token="label-lg">Grades 7–10</span>
-          </button>
-        </div>
+        <div id="grade-band-pills" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Select grade band"></div>
+        <div id="grade-band-summary" class="bg-surface-subtle border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs"></div>
       </section>
 
-      <!-- Activity Cards -->
-      <section aria-label="Zoned traditional games" class="flex flex-col gap-gutter-lg">
-
-        <!-- Card 1 -->
-        <article id="activity-card-1" data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
-          <header class="flex flex-col gap-gutter-xs">
-            <h2 id="card1-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
-              4-Zone Traditional Lagori (Simulated)
-            </h2>
-            <p id="card1-tag" class="font-label text-label-md text-terracotta-text" data-design-text-token="label-md">
-              Grades 4–6 • Dirt Courtyard • 0 Setup Mins
-            </p>
-          </header>
-          <p id="card1-desc" class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
-            Split 40 students into 4 zones of 10 using chalk. Asymmetric Inclusion Rule: Faster/older students must hop on one leg when retrieving stones so quieter students get equal turns.
-          </p>
-        </article>
-
-        <!-- Card 2 -->
-        <article id="activity-card-2" data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
-          <header class="flex flex-col gap-gutter-xs">
-            <h2 id="card2-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
-              Classroom Number-Grid Hop (Simulated)
-            </h2>
-            <p id="card2-tag" class="font-label text-label-md text-terracotta-text" data-design-text-token="label-md">
-              Grades 1–3 • Indoor Classroom • Chalk Only
-            </p>
-          </header>
-          <p id="card2-desc" class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
-            Simultaneous movement on individual grids—no elimination or waiting in lines.
-          </p>
-        </article>
-
+      <!-- Low-Equipment Activity Cards -->
+      <section aria-label="Low-equipment activities" class="flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
+          Low-Equipment Activities
+        </h2>
+        <div id="activity-cards-container" class="flex flex-col gap-gutter-lg"></div>
       </section>
 
-      <!-- Simple Participation Record Card (Simulated) -->
-      <section aria-label="Class participation record">
+      <!-- SEL Circle Prompts -->
+      <section aria-label="SEL circle prompts" class="flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
+          SEL Circle Prompts
+        </h2>
+        <div id="sel-prompts-container" class="flex flex-col gap-gutter-md"></div>
+      </section>
+
+      <!-- Anonymous Class Snapshot -->
+      <section aria-label="Anonymous class snapshot" class="flex flex-col gap-gutter-md">
         <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline-strong rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-          <header class="flex flex-col gap-gutter-xs">
-            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
-              Participation Record (Simulated)
-            </h2>
-            <p id="participation-summary" class="font-body text-body-md text-on-surface font-semibold tabular-nums" data-design-text-token="body-md">
-              Class Size: 42 | Active Students: 39 | Avg Active Time: 31 mins (Simulated Record)
-            </p>
-          </header>
+          <div id="cohort-snapshot-container" class="flex flex-col gap-gutter-md"></div>
           <footer>
-            <button id="log-session-btn" type="button" onclick="logSimulatedSession()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-touch-min px-gutter-xl py-gutter-md rounded bg-terracotta text-on-terracotta font-label text-label-lg border border-terracotta shadow-sm transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface focus-visible:ring-offset-2 active:scale-[0.99]">
+            <button id="log-session-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-touch-min px-gutter-xl py-gutter-md rounded bg-terracotta text-on-terracotta font-label text-label-lg border border-terracotta shadow-sm transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface focus-visible:ring-offset-2 active:scale-[0.99]">
               <span id="log-session-label" data-design-text-token="label-lg">Log Simulated Session</span>
             </button>
           </footer>
         </article>
       </section>
 
+      </div>
+
+      <!-- Tab Panel 2: Equity Check Form (Subtask 2) -->
+      <div id="panel-equity-check" role="tabpanel" aria-labelledby="tab-equity-check" hidden class="flex flex-col gap-gutter-xl">
+
+        <!-- Equity Form Card -->
+        <section aria-label="Teacher equity check form" class="bg-surface-card border border-outline-strong rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+          <header class="flex flex-col gap-gutter-sm border-b border-outline pb-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+              <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+                Equity Check Form
+              </h1>
+              <span class="font-mono text-mono-sm bg-banner-bg text-on-banner border border-outline px-gutter-sm py-gutter-xs rounded">
+                SIMULATED RECORD
+              </span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted">
+              Log group-level PE inclusion &amp; participation estimates for a class cohort.
+            </p>
+            <div class="bg-deep-teal-tint border border-outline rounded p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-on-deep-teal-tint shrink-0" aria-hidden="true">shield_lock</span>
+              <p class="font-label text-label-md text-on-deep-teal-tint">
+                Zero PII Guardrail: Do not enter student names, roll numbers, or individual fitness scores. Minimum group size: 5.
+              </p>
+            </div>
+          </header>
+
+          <!-- Immediate Confirmation Banner -->
+          <div id="equity-confirm-banner" role="status" aria-live="polite" hidden class="bg-success-tint border border-success rounded-md p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-on-success-tint shrink-0" aria-hidden="true">check_circle</span>
+            <p id="equity-confirm-text" class="font-label text-label-md text-on-success-tint"></p>
+          </div>
+
+          <!-- Form Validation Error Summary -->
+          <div id="equity-error-summary" role="alert" hidden class="bg-error-tint border border-error rounded-md p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-on-error-tint shrink-0" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-label text-label-md text-on-error-tint">
+                Validation Error: Please fix the highlighted fields below before submitting.
+              </p>
+              <ul id="equity-error-summary-list" class="list-disc pl-gutter-lg font-body text-body-md text-on-error-tint"></ul>
+            </div>
+          </div>
+
+          <form id="equity-check-form" novalidate class="flex flex-col gap-gutter-lg">
+            <!-- Grade Selector -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="equity-grade" class="font-label text-label-md text-on-surface">
+                Grade <span class="text-on-surface-muted font-normal">(Required)</span>
+              </label>
+              <select id="equity-grade" name="grade" required class="w-full min-h-touch-min rounded border border-outline-strong bg-surface-card px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-on-surface focus:ring-2 focus:ring-on-surface"></select>
+              <p class="font-body text-[14px] leading-[20px] text-on-surface-muted">
+                Select the grade cohort observed in this PE period.
+              </p>
+              <p id="equity-grade-error" hidden class="font-label text-label-md text-on-error-tint bg-error-tint border border-error rounded px-gutter-sm py-gutter-xs"></p>
+            </div>
+
+            <!-- Gender Group Selector -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="equity-gender" class="font-label text-label-md text-on-surface">
+                Gender Group <span class="text-on-surface-muted font-normal">(Required)</span>
+              </label>
+              <select id="equity-gender" name="gender" required class="w-full min-h-touch-min rounded border border-outline-strong bg-surface-card px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-on-surface focus:ring-2 focus:ring-on-surface"></select>
+              <p class="font-body text-[14px] leading-[20px] text-on-surface-muted">
+                Aggregate subgroup being checked (no individual student tracking).
+              </p>
+              <p id="equity-gender-error" hidden class="font-label text-label-md text-on-error-tint bg-error-tint border border-error rounded px-gutter-sm py-gutter-xs"></p>
+            </div>
+
+            <!-- Total Group Headcount -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="equity-group-size" class="font-label text-label-md text-on-surface">
+                Total Group Headcount <span class="text-on-surface-muted font-normal">(Minimum 5)</span>
+              </label>
+              <input id="equity-group-size" name="groupSize" type="number" inputmode="numeric" min="5" step="1" placeholder="e.g., 18" required class="w-full min-h-touch-min rounded border border-outline-strong bg-surface-card px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-on-surface focus:ring-2 focus:ring-on-surface">
+              <p class="font-body text-[14px] leading-[20px] text-on-surface-muted">
+                Must be at least 5 students to prevent identifying individuals; active counts cannot exceed this total.
+              </p>
+              <p id="equity-group-size-error" hidden class="font-label text-label-md text-on-error-tint bg-error-tint border border-error rounded px-gutter-sm py-gutter-xs"></p>
+            </div>
+
+            <!-- Dynamic 5 Measures Container (rendered from SIMULATED_RECORDS.equityConfig.measures) -->
+            <div id="equity-measures-container" class="flex flex-col gap-gutter-lg border-t border-outline pt-gutter-md"></div>
+
+            <!-- Submit Button -->
+            <div class="pt-gutter-sm flex flex-col gap-gutter-xs">
+              <button id="equity-submit-btn" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-touch-min px-gutter-xl py-gutter-md rounded bg-terracotta text-on-terracotta font-label text-label-lg border border-terracotta shadow-sm transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface focus-visible:ring-offset-2 active:scale-[0.99]">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">save</span>
+                <span>Submit SIMULATED RECORD</span>
+              </button>
+              <p class="font-mono text-mono-sm text-on-surface-muted text-center">
+                Saves to in-memory SIMULATED_RECORDS only (Zero PII).
+              </p>
+            </div>
+          </form>
+        </section>
+
+        <!-- Saved Simulated Equity Records List -->
+        <section aria-label="Saved simulated equity records" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">
+              Saved Simulated Equity Records
+            </h2>
+            <span id="equity-records-count" class="font-mono text-mono-sm bg-banner-bg text-on-banner border border-outline px-gutter-sm py-gutter-xs rounded"></span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted">
+            Pre-loaded Kavalasandra baseline entries (showing Boys vs. Girls equity gap) plus newly submitted simulated records.
+          </p>
+          <div id="equity-records-list" class="flex flex-col gap-gutter-md"></div>
+        </section>
+
+      </div>
+
     </main>
+
+    <!-- Footer Simulation Badge -->
+    <footer class="bg-banner-bg text-on-banner px-gutter-lg py-gutter-sm border-t border-outline text-center">
+      <p id="simulated-banner-footer" class="font-mono text-mono-sm text-on-banner" data-design-text-token="mono-sm"></p>
+    </footer>
   </div>
 
-  <script>
-    const gradeActivities = {
-      '1-3': [
-        {
-          title: 'Classroom Number-Grid Hop (Simulated)',
-          tag: 'Grades 1–3 • Indoor Classroom • Chalk Only',
-          desc: 'Simultaneous movement on individual grids—no elimination or waiting in lines.'
-        },
-        {
-          title: 'Partner Mirror Clap Circle (Simulated)',
-          tag: 'Grades 1–3 • Shade / Verandah • 0 Setup Mins',
-          desc: 'Pairs face each other and mirror slow-to-fast hand claps and animal steps so every child leads and follows equally.'
-        }
-      ],
-      '4-6': [
-        {
-          title: '4-Zone Traditional Lagori (Simulated)',
-          tag: 'Grades 4–6 • Dirt Courtyard • 0 Setup Mins',
-          desc: 'Split 40 students into 4 zones of 10 using chalk. Asymmetric Inclusion Rule: Faster/older students must hop on one leg when retrieving stones so quieter students get equal turns.'
-        },
-        {
-          title: 'Circle Kho-Kho Rotation (Simulated)',
-          tag: 'Grades 4–6 • Open Ground • Chalk Circle',
-          desc: 'Small 8-player circles with 90-second role swaps so no student stays sidelined.'
-        }
-      ],
-      '7-10': [
-        {
-          title: 'Peer-Led Kabaddi Touch Zones (Simulated)',
-          tag: 'Grades 7–10 • School Ground • Chalk Lines',
-          desc: '3 parallel mini-courts of 12 students. Asymmetric Inclusion Rule: Points double when every team member completes a safe tag.'
-        },
-        {
-          title: 'Team Strategy Relay (Simulated)',
-          tag: 'Grades 7–10 • Courtyard • Pebbles & Chalk',
-          desc: 'Mixed-ability teams plan their own order before moving together—builds communication and mutual encouragement.'
-        }
-      ]
-    };
+  <script type="module">
+    import { getRoleFlowPayload, SIMULATED_RECORDS } from "../src/data/simulatedData.js";
 
-    let currentBand = null;
+    let selectedBandId = "4-6";
 
-    function selectGradeBand(band, btn) {
-      const pills = document.querySelectorAll('.grade-pill');
-      if (currentBand === band) {
-        currentBand = null;
-        pills.forEach(p => {
-          p.setAttribute('aria-pressed', 'false');
-          p.className = 'grade-pill inline-flex items-center justify-center min-h-touch-min px-gutter-lg py-gutter-sm rounded-full bg-surface-card text-on-surface font-label text-label-lg border border-outline-strong transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface';
+    const topBanner = document.getElementById("simulated-banner-top");
+    const footerBanner = document.getElementById("simulated-banner-footer");
+    if (topBanner) topBanner.textContent = SIMULATED_RECORDS.metadata.disclaimer;
+    if (footerBanner) footerBanner.textContent = SIMULATED_RECORDS.metadata.disclaimer;
+
+    function createEl(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function renderTeacherView() {
+      const payload = getRoleFlowPayload("teacher", selectedBandId);
+
+      // 1. Grade Band Pills
+      const pillsContainer = document.getElementById("grade-band-pills");
+      pillsContainer.innerHTML = "";
+      payload.gradeBands.forEach((band) => {
+        const isActive = band.id === selectedBandId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("data-grade", band.id);
+        btn.setAttribute("aria-pressed", String(isActive));
+        btn.className = isActive
+          ? "grade-pill inline-flex items-center justify-center min-h-touch-min px-gutter-md py-gutter-sm rounded-full bg-on-surface text-surface-card font-label text-label-md border border-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface"
+          : "grade-pill inline-flex items-center justify-center min-h-touch-min px-gutter-md py-gutter-sm rounded-full bg-surface-card text-on-surface font-label text-label-md border border-outline-strong transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface";
+        btn.textContent = `Grades ${band.id}`;
+        btn.addEventListener("click", () => {
+          selectedBandId = band.id;
+          resetSessionButton();
+          renderTeacherView();
         });
-        document.getElementById('card1-title').textContent = gradeActivities['4-6'][0].title;
-        document.getElementById('card1-tag').textContent = gradeActivities['4-6'][0].tag;
-        document.getElementById('card1-desc').textContent = gradeActivities['4-6'][0].desc;
-        document.getElementById('card2-title').textContent = gradeActivities['1-3'][0].title;
-        document.getElementById('card2-tag').textContent = gradeActivities['1-3'][0].tag;
-        document.getElementById('card2-desc').textContent = gradeActivities['1-3'][0].desc;
+        pillsContainer.appendChild(btn);
+      });
+
+      // 2. Band Focus Summary
+      const summaryEl = document.getElementById("grade-band-summary");
+      summaryEl.innerHTML = "";
+      if (payload.selectedBand) {
+        summaryEl.appendChild(
+          createEl(
+            "p",
+            "font-label text-label-md text-on-surface",
+            `${payload.selectedBand.label} • ${payload.selectedBand.ageRange}`
+          )
+        );
+        summaryEl.appendChild(
+          createEl("p", "font-body text-body-md text-on-surface-muted", payload.selectedBand.focus)
+        );
+      }
+
+      // 3. Low-Equipment Activity Cards
+      const activitiesContainer = document.getElementById("activity-cards-container");
+      activitiesContainer.innerHTML = "";
+      payload.activities.forEach((act) => {
+        const card = createEl(
+          "article",
+          "bg-surface-card border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md"
+        );
+
+        const header = createEl("header", "flex flex-col gap-gutter-xs");
+        header.appendChild(createEl("h3", "font-title text-title-lg text-on-surface", act.title));
+        header.appendChild(
+          createEl(
+            "p",
+            "font-label text-label-md text-terracotta-text",
+            `${act.environment} • ${act.setupTimeMins} min setup`
+          )
+        );
+        card.appendChild(header);
+
+        const badges = createEl("div", "flex flex-wrap gap-gutter-xs");
+        badges.appendChild(
+          createEl(
+            "span",
+            "font-mono text-mono-sm bg-terracotta-tint text-on-terracotta-tint px-gutter-sm py-gutter-xs rounded",
+            `Equipment: ${act.equipment}`
+          )
+        );
+        badges.appendChild(
+          createEl(
+            "span",
+            "font-mono text-mono-sm bg-surface-subtle text-on-surface px-gutter-sm py-gutter-xs rounded border border-outline",
+            act.dsertAlignment
+          )
+        );
+        card.appendChild(badges);
+
+        const ruleWrap = createEl("div", "bg-surface-subtle border border-outline rounded p-gutter-md flex flex-col gap-gutter-xs");
+        ruleWrap.appendChild(createEl("p", "font-label text-label-md text-on-surface", "Asymmetric Inclusion Rule"));
+        ruleWrap.appendChild(createEl("p", "font-body text-body-md text-on-surface-muted", act.inclusionRule));
+        card.appendChild(ruleWrap);
+
+        if (act.simulatedStats) {
+          const stats = act.simulatedStats;
+          const activePct = Math.round((stats.activeStudents / stats.totalStudents) * 100);
+          card.appendChild(
+            createEl(
+              "p",
+              "font-body text-body-md text-on-surface font-semibold tabular-nums",
+              `Class Size: ${stats.totalStudents} | Active: ${stats.activeStudents} (${activePct}%) | Avg Active: ${stats.avgActiveMins} mins [Simulated]`
+            )
+          );
+        }
+
+        activitiesContainer.appendChild(card);
+      });
+
+      // 4. SEL Wellbeing Module Prompt
+      const selContainer = document.getElementById("sel-prompts-container");
+      selContainer.innerHTML = "";
+      payload.wellbeingModules.forEach((mod) => {
+        const card = createEl(
+          "article",
+          "bg-surface-card border border-outline rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm"
+        );
+        const header = createEl("header", "flex flex-col gap-gutter-xs");
+        header.appendChild(createEl("h3", "font-title text-title-lg text-on-surface", mod.title));
+        header.appendChild(
+          createEl(
+            "p",
+            "font-label text-label-md text-warm-indigo",
+            `SEL Skill: ${mod.selSkill}`
+          )
+        );
+        card.appendChild(header);
+
+        const promptBox = createEl("div", "bg-warm-indigo-tint border border-outline rounded p-gutter-md");
+        promptBox.appendChild(
+          createEl("p", "font-body text-body-md text-on-warm-indigo-tint", mod.simulatedPrompt)
+        );
+        card.appendChild(promptBox);
+
+        card.appendChild(
+          createEl(
+            "p",
+            "font-mono text-mono-sm text-on-surface-muted",
+            `Anonymous: ${mod.isAnonymous ? "Yes (Zero personal data)" : "No"} • ${mod.simulatedVoiceClips.length} simulated voice reflection(s)`
+          )
+        );
+        selContainer.appendChild(card);
+      });
+
+      // 5. Anonymous Class Snapshot
+      const snapshotEl = document.getElementById("cohort-snapshot-container");
+      snapshotEl.innerHTML = "";
+      const snap = payload.cohortProgress;
+      const act = payload.activities[0];
+      if (snap) {
+        const header = createEl("header", "flex flex-col gap-gutter-xs");
+        header.appendChild(createEl("h2", "font-title text-title-lg text-on-surface", "Anonymous Class Snapshot"));
+        header.appendChild(
+          createEl(
+            "p",
+            "font-label text-label-md text-terracotta-text",
+            `Grades ${snap.gradeBand} • ${snap.anonymousInclusionPercent}% reported feeling included [Simulated]`
+          )
+        );
+        snapshotEl.appendChild(header);
+
+        if (act && act.simulatedStats) {
+          const stats = act.simulatedStats;
+          snapshotEl.appendChild(
+            createEl(
+              "p",
+              "font-body text-body-md text-on-surface font-semibold tabular-nums",
+              `Active Students: ${stats.activeStudents} / ${stats.totalStudents} • Avg Active Mins: ${stats.avgActiveMins} mins`
+            )
+          );
+        }
+
+        const activeBlock = createMinutesBar(
+          "Active Minutes per Period (Baseline → Current)",
+          snap.baselineActiveMins,
+          snap.currentActiveMins
+        );
+        snapshotEl.appendChild(activeBlock);
+
+        snapshotEl.appendChild(
+          createEl("p", "font-mono text-mono-sm text-on-surface-muted", snap.statusNote)
+        );
+      }
+    }
+
+    function createMinutesBar(title, baselineMins, currentMins) {
+      const maxMins = 40;
+      const wrap = createEl("div", "flex flex-col gap-gutter-sm border-t border-outline pt-gutter-sm");
+      wrap.appendChild(createEl("p", "font-label text-label-md text-on-surface", title));
+
+      const baseRow = createEl("div", "flex flex-col gap-gutter-xs");
+      baseRow.appendChild(
+        createEl("p", "font-body text-body-md text-on-surface-muted tabular-nums", `Baseline: ${baselineMins} mins`)
+      );
+      const baseTrack = createEl("div", "w-full h-2.5 rounded-full bg-surface-subtle border border-outline overflow-hidden");
+      const baseFill = createEl("div", "h-full bg-outline-strong rounded-full");
+      baseFill.style.width = `${Math.min(100, Math.round((baselineMins / maxMins) * 100))}%`;
+      baseTrack.appendChild(baseFill);
+      baseRow.appendChild(baseTrack);
+      wrap.appendChild(baseRow);
+
+      const currRow = createEl("div", "flex flex-col gap-gutter-xs");
+      currRow.appendChild(
+        createEl("p", "font-body text-body-md text-on-surface font-semibold tabular-nums", `Current: ${currentMins} mins`)
+      );
+      const currTrack = createEl("div", "w-full h-2.5 rounded-full bg-surface-subtle border border-outline overflow-hidden");
+      const currFill = createEl("div", "h-full bg-terracotta rounded-full");
+      currFill.style.width = `${Math.min(100, Math.round((currentMins / maxMins) * 100))}%`;
+      currTrack.appendChild(currFill);
+      currRow.appendChild(currTrack);
+      wrap.appendChild(currRow);
+
+      return wrap;
+    }
+
+    function resetSessionButton() {
+      const btn = document.getElementById("log-session-btn");
+      const label = document.getElementById("log-session-label");
+      label.textContent = "Log Simulated Session";
+      btn.classList.remove("bg-success", "text-on-success", "border-success");
+      btn.classList.add("bg-terracotta", "text-on-terracotta", "border-terracotta");
+    }
+
+    document.getElementById("demo-signin-btn").addEventListener("click", () => {
+      document.getElementById("demo-signin-label").textContent = "Simulated Demo Session Refreshed [No Password]";
+    });
+
+    document.getElementById("log-session-btn").addEventListener("click", () => {
+      const btn = document.getElementById("log-session-btn");
+      const label = document.getElementById("log-session-label");
+      label.textContent = "Simulated Session Logged (Sample Only)";
+      btn.classList.remove("bg-terracotta", "text-on-terracotta", "border-terracotta");
+      btn.classList.add("bg-success", "text-on-success", "border-success");
+    });
+
+    // --- Subtask 2: Teacher Portal Sub-Navigation & Equity Check Form ---
+
+    const tabZoned = document.getElementById("tab-zoned-activities");
+    const tabEquity = document.getElementById("tab-equity-check");
+    const panelZoned = document.getElementById("panel-zoned-activities");
+    const panelEquity = document.getElementById("panel-equity-check");
+
+    function switchTeacherTab(activeTab) {
+      const isEquity = activeTab === "equity";
+      tabZoned.setAttribute("aria-selected", String(!isEquity));
+      tabEquity.setAttribute("aria-selected", String(isEquity));
+
+      const activeClasses = ["bg-on-surface", "text-surface-card", "border-on-surface"];
+      const inactiveClasses = ["bg-surface-card", "text-on-surface", "border-outline-strong", "hover:bg-surface-subtle"];
+
+      if (isEquity) {
+        tabEquity.classList.remove(...inactiveClasses);
+        tabEquity.classList.add(...activeClasses);
+        tabZoned.classList.remove(...activeClasses);
+        tabZoned.classList.add(...inactiveClasses);
+        panelZoned.hidden = true;
+        panelEquity.hidden = false;
+      } else {
+        tabZoned.classList.remove(...inactiveClasses);
+        tabZoned.classList.add(...activeClasses);
+        tabEquity.classList.remove(...activeClasses);
+        tabEquity.classList.add(...inactiveClasses);
+        panelEquity.hidden = true;
+        panelZoned.hidden = false;
+      }
+    }
+
+    tabZoned.addEventListener("click", () => switchTeacherTab("zoned"));
+    tabEquity.addEventListener("click", () => switchTeacherTab("equity"));
+
+    function populateEquitySelect(selectEl, options, placeholder) {
+      selectEl.innerHTML = "";
+      const defaultOpt = document.createElement("option");
+      defaultOpt.value = "";
+      defaultOpt.textContent = placeholder;
+      selectEl.appendChild(defaultOpt);
+      options.forEach((val) => {
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = val;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    function renderEquityFormFields() {
+      const config = SIMULATED_RECORDS.equityConfig;
+      populateEquitySelect(document.getElementById("equity-grade"), config.grades, "Select grade...");
+      populateEquitySelect(document.getElementById("equity-gender"), config.genders, "Select gender group...");
+
+      const measuresContainer = document.getElementById("equity-measures-container");
+      measuresContainer.innerHTML = "";
+
+      config.measures.forEach((m) => {
+        const fieldWrap = createEl("div", "flex flex-col gap-gutter-xs");
+        const inputId = `equity-measure-${m.id}`;
+        const errorId = `equity-measure-${m.id}-error`;
+
+        const label = document.createElement("label");
+        label.setAttribute("for", inputId);
+        label.className = "font-label text-label-md text-on-surface";
+        label.textContent = `${m.title}: ${m.label}`;
+        fieldWrap.appendChild(label);
+
+        const input = document.createElement("input");
+        input.id = inputId;
+        input.name = m.id;
+        input.type = "number";
+        input.inputMode = "numeric";
+        input.min = String(m.min);
+        if (m.max !== null && m.max !== undefined) {
+          input.max = String(m.max);
+        }
+        input.step = String(m.step || 1);
+        input.required = true;
+        input.placeholder = m.max !== null && m.max !== undefined ? `${m.min}–${m.max} ${m.unit}` : `>= ${m.min} ${m.unit}`;
+        input.className = "w-full min-h-touch-min rounded border border-outline-strong bg-surface-card px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-on-surface focus:ring-2 focus:ring-on-surface";
+        input.setAttribute("aria-describedby", `${inputId}-helper`);
+        fieldWrap.appendChild(input);
+
+        const helper = createEl("p", "font-body text-[14px] leading-[20px] text-on-surface-muted", m.helper);
+        helper.id = `${inputId}-helper`;
+        fieldWrap.appendChild(helper);
+
+        const err = createEl("p", "font-label text-label-md text-on-error-tint bg-error-tint border border-error rounded px-gutter-sm py-gutter-xs");
+        err.id = errorId;
+        err.hidden = true;
+        fieldWrap.appendChild(err);
+
+        measuresContainer.appendChild(fieldWrap);
+      });
+    }
+
+    function setFieldError(inputEl, errorEl, message) {
+      if (message) {
+        errorEl.textContent = `Error: ${message}`;
+        errorEl.hidden = false;
+        inputEl.setAttribute("aria-invalid", "true");
+        inputEl.classList.add("border-error");
+        inputEl.classList.remove("border-outline-strong");
+      } else {
+        errorEl.textContent = "";
+        errorEl.hidden = true;
+        inputEl.removeAttribute("aria-invalid");
+        inputEl.classList.remove("border-error");
+        inputEl.classList.add("border-outline-strong");
+      }
+    }
+
+    function renderEquityRecordsList() {
+      const config = SIMULATED_RECORDS.equityConfig;
+      const records = SIMULATED_RECORDS.equityRecords;
+      const countBadge = document.getElementById("equity-records-count");
+      const listContainer = document.getElementById("equity-records-list");
+
+      countBadge.textContent = `${records.length} SIMULATED`;
+      listContainer.innerHTML = "";
+
+      records.forEach((rec) => {
+        const card = createEl(
+          "article",
+          "bg-surface-card border border-outline-strong rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md"
+        );
+
+        const header = createEl("header", "flex flex-col gap-gutter-xs border-b border-outline pb-gutter-sm");
+        const topRow = createEl("div", "flex flex-wrap items-center justify-between gap-gutter-xs");
+        topRow.appendChild(
+          createEl("h3", "font-title text-title-lg text-on-surface", `${rec.grade} • ${rec.gender}`)
+        );
+        topRow.appendChild(
+          createEl(
+            "span",
+            "font-mono text-mono-sm bg-banner-bg text-on-banner border border-outline px-gutter-sm py-gutter-xs rounded",
+            "SIMULATED RECORD"
+          )
+        );
+        header.appendChild(topRow);
+
+        header.appendChild(
+          createEl(
+            "p",
+            "font-label text-label-md text-terracotta-text tabular-nums",
+            `Total Group Size: ${rec.groupSize} students • ${rec.recordedDate}`
+          )
+        );
+        header.appendChild(
+          createEl("p", "font-mono text-mono-sm text-on-surface-muted", rec.schoolContext)
+        );
+        card.appendChild(header);
+
+        const metricsList = createEl("dl", "flex flex-col gap-gutter-sm");
+        config.measures.forEach((m) => {
+          const val = rec.measures[m.id];
+          const row = createEl("div", "bg-surface-subtle border border-outline rounded px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs");
+          const dt = createEl("dt", "font-label text-label-md text-on-surface", m.title);
+          let valueText = `${val} ${m.unit}`;
+          if (m.isPercentage && rec.groupSize > 0) {
+            const activeCount = Math.min(rec.groupSize, Math.round((val / 100) * rec.groupSize));
+            valueText = `${val}% (${activeCount} of ${rec.groupSize} students)`;
+          }
+          const dd = createEl("dd", "font-body text-body-md text-on-surface font-semibold tabular-nums", valueText);
+          row.appendChild(dt);
+          row.appendChild(dd);
+          metricsList.appendChild(row);
+        });
+        card.appendChild(metricsList);
+
+        listContainer.appendChild(card);
+      });
+    }
+
+    document.getElementById("equity-check-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const config = SIMULATED_RECORDS.equityConfig;
+      const errors = [];
+      let firstInvalidEl = null;
+
+      const confirmBanner = document.getElementById("equity-confirm-banner");
+      confirmBanner.hidden = true;
+
+      const gradeEl = document.getElementById("equity-grade");
+      const gradeErrEl = document.getElementById("equity-grade-error");
+      if (!gradeEl.value || !config.grades.includes(gradeEl.value)) {
+        const msg = "Please select a Grade.";
+        setFieldError(gradeEl, gradeErrEl, msg);
+        errors.push(msg);
+        if (!firstInvalidEl) firstInvalidEl = gradeEl;
+      } else {
+        setFieldError(gradeEl, gradeErrEl, "");
+      }
+
+      const genderEl = document.getElementById("equity-gender");
+      const genderErrEl = document.getElementById("equity-gender-error");
+      if (!genderEl.value || !config.genders.includes(genderEl.value)) {
+        const msg = "Please select a Gender Group.";
+        setFieldError(genderEl, genderErrEl, msg);
+        errors.push(msg);
+        if (!firstInvalidEl) firstInvalidEl = genderEl;
+      } else {
+        setFieldError(genderEl, genderErrEl, "");
+      }
+
+      const groupSizeEl = document.getElementById("equity-group-size");
+      const groupSizeErrEl = document.getElementById("equity-group-size-error");
+      const rawGroupSize = groupSizeEl.value.trim();
+      const groupSize = Number(rawGroupSize);
+      const isGroupSizeValid =
+        rawGroupSize !== "" &&
+        Number.isInteger(groupSize) &&
+        groupSize >= config.minGroupSize;
+
+      if (!isGroupSizeValid) {
+        const msg = `Total Group Headcount must be a whole number of at least ${config.minGroupSize} to prevent identifying individuals.`;
+        setFieldError(groupSizeEl, groupSizeErrEl, msg);
+        errors.push(msg);
+        if (!firstInvalidEl) firstInvalidEl = groupSizeEl;
+      } else {
+        setFieldError(groupSizeEl, groupSizeErrEl, "");
+      }
+
+      const measureValues = {};
+      config.measures.forEach((m) => {
+        const inputEl = document.getElementById(`equity-measure-${m.id}`);
+        const errEl = document.getElementById(`equity-measure-${m.id}-error`);
+        const rawVal = inputEl.value.trim();
+        const numVal = Number(rawVal);
+
+        let errMsg = "";
+        if (rawVal === "" || !Number.isInteger(numVal)) {
+          errMsg = `${m.title} requires a whole number.`;
+        } else if (numVal < m.min) {
+          errMsg = `${m.title} cannot be less than ${m.min} ${m.unit}.`;
+        } else if (m.max !== null && m.max !== undefined && numVal > m.max) {
+          errMsg = `${m.title} cannot exceed ${m.max} ${m.unit}.`;
+        } else if (m.isPercentage && isGroupSizeValid && Math.round((numVal / 100) * groupSize) > groupSize) {
+          errMsg = `${m.title} active count cannot exceed Total Group Headcount (${groupSize}).`;
+        }
+
+        if (errMsg) {
+          setFieldError(inputEl, errEl, errMsg);
+          errors.push(errMsg);
+          if (!firstInvalidEl) firstInvalidEl = inputEl;
+        } else {
+          setFieldError(inputEl, errEl, "");
+          measureValues[m.id] = numVal;
+        }
+      });
+
+      const errorSummary = document.getElementById("equity-error-summary");
+      const errorList = document.getElementById("equity-error-summary-list");
+      if (errors.length > 0) {
+        errorList.innerHTML = "";
+        errors.forEach((errText) => {
+          errorList.appendChild(createEl("li", "", errText));
+        });
+        errorSummary.hidden = false;
+        if (firstInvalidEl) firstInvalidEl.focus();
         return;
       }
 
-      currentBand = band;
-      pills.forEach(p => {
-        const active = p === btn;
-        p.setAttribute('aria-pressed', active ? 'true' : 'false');
-        p.className = active
-          ? 'grade-pill inline-flex items-center justify-center min-h-touch-min px-gutter-lg py-gutter-sm rounded-full bg-on-surface text-surface-card font-label text-label-lg border border-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface'
-          : 'grade-pill inline-flex items-center justify-center min-h-touch-min px-gutter-lg py-gutter-sm rounded-full bg-surface-card text-on-surface font-label text-label-lg border border-outline-strong transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface';
-      });
+      errorSummary.hidden = true;
 
-      const list = gradeActivities[band];
-      document.getElementById('card1-title').textContent = list[0].title;
-      document.getElementById('card1-tag').textContent = list[0].tag;
-      document.getElementById('card1-desc').textContent = list[0].desc;
-      document.getElementById('card2-title').textContent = list[1].title;
-      document.getElementById('card2-tag').textContent = list[1].tag;
-      document.getElementById('card2-desc').textContent = list[1].desc;
-    }
+      const newRecord = {
+        id: `eq-${Date.now()}`,
+        isSimulated: true,
+        schoolContext: "Teacher Entry — Kavalasandra (SIMULATED RECORD)",
+        recordedDate: new Date().toISOString().slice(0, 10),
+        grade: gradeEl.value,
+        gender: genderEl.value,
+        groupSize,
+        measures: measureValues,
+      };
 
-    function toggleDemoSignIn() {
-      const label = document.getElementById('demo-signin-label');
-      label.textContent = 'Simulated Demo Session Refreshed [No Password]';
-    }
+      SIMULATED_RECORDS.equityRecords.unshift(newRecord);
+      renderEquityRecordsList();
 
-    function logSimulatedSession() {
-      const btn = document.getElementById('log-session-btn');
-      const label = document.getElementById('log-session-label');
-      label.textContent = 'Simulated Session Logged (Sample Only)';
-      btn.classList.remove('bg-terracotta', 'text-on-terracotta', 'border-terracotta');
-      btn.classList.add('bg-success', 'text-on-success', 'border-success');
-    }
+      document.getElementById("equity-confirm-text").textContent =
+        `SIMULATED RECORD SAVED: Equity check for ${newRecord.grade} • ${newRecord.gender} (Group Size: ${newRecord.groupSize}) prepended to Saved Simulated Equity Records.`;
+      confirmBanner.hidden = false;
+
+      event.target.reset();
+    });
+
+    renderTeacherView();
+    renderEquityFormFields();
+    renderEquityRecordsList();
   </script>
 
 

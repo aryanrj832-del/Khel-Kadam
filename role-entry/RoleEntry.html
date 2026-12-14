@@ -97,8 +97,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Persistent Prototype Disclaimer Banner -->
     <div role="region" aria-label="Prototype disclaimer" data-component-id="banner-info" data-component-type="banner" data-component-variant="warning" class="bg-banner-bg text-on-banner px-gutter-lg py-gutter-sm border-b border-outline flex items-center justify-center text-center">
-      <p class="font-mono text-mono-sm text-on-banner" data-design-text-token="mono-sm">
-        PROTOTYPE SHELL — SIMULATED SAMPLE DATA ONLY
+      <p id="simulated-banner-top" class="font-mono text-mono-sm text-on-banner" data-design-text-token="mono-sm">
+        SIMULATED SAMPLE DATA ONLY — Not real school or student records.
       </p>
     </div>
 
@@ -184,7 +184,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </main>
 
+    <!-- Footer Simulation Badge -->
+    <footer class="bg-banner-bg text-on-banner px-gutter-lg py-gutter-sm border-t border-outline text-center">
+      <p id="simulated-banner-footer" class="font-mono text-mono-sm text-on-banner" data-design-text-token="mono-sm"></p>
+    </footer>
+
   </div>
 
+  <script type="module">
+    import { SIMULATED_RECORDS } from "../src/data/simulatedData.js";
+
+    const topBanner = document.getElementById("simulated-banner-top");
+    const footerBanner = document.getElementById("simulated-banner-footer");
+    if (topBanner) topBanner.textContent = SIMULATED_RECORDS.metadata.disclaimer;
+    if (footerBanner) footerBanner.textContent = SIMULATED_RECORDS.metadata.disclaimer;
+  </script>
 
 </body></html>
