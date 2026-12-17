@@ -94,7 +94,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Mulish:wght@700;800&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tap-target { min-height: 48px; }
+    /* Color-blind & grayscale-safe bar patterns */
+    .bar-boys {
+      background-color: #1E293B; /* solid dark slate */
+    }
+    .bar-girls {
+      background: repeating-linear-gradient(
+        45deg,
+        #D95D39,
+        #D95D39 6px,
+        #FDE6DF 6px,
+        #FDE6DF 12px
+      );
+      border: 1.5px solid #9A3412;
+    }
+    .bar-other {
+      background-color: #E2E8F0;
+      border: 2px dashed #475569;
+    }
+  </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
   <div class="min-h-[884px] max-w-[412px] mx-auto bg-surface flex flex-col border-x border-outline" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -135,14 +156,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Teacher Portal Sub-Navigation Tabs (min-height 48px) -->
-      <nav aria-label="Teacher portal sections" class="grid grid-cols-2 gap-gutter-sm" role="tablist">
-        <button id="tab-zoned-activities" type="button" role="tab" aria-selected="true" aria-controls="panel-zoned-activities" class="min-h-touch-min px-gutter-md py-gutter-sm rounded-md bg-on-surface text-surface-card font-label text-label-md border border-on-surface shadow-sm inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+      <nav aria-label="Teacher portal sections" class="grid grid-cols-3 gap-gutter-xs" role="tablist">
+        <button id="tab-zoned-activities" type="button" role="tab" aria-selected="true" aria-controls="panel-zoned-activities" class="min-h-touch-min px-gutter-sm py-gutter-xs rounded-md bg-on-surface text-surface-card font-label text-[13px] leading-tight border border-on-surface shadow-sm inline-flex flex-col items-center justify-center gap-gutter-xs text-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sports_kabaddi</span>
           <span>Zoned Activities</span>
         </button>
-        <button id="tab-equity-check" type="button" role="tab" aria-selected="false" aria-controls="panel-equity-check" class="min-h-touch-min px-gutter-md py-gutter-sm rounded-md bg-surface-card text-on-surface font-label text-label-md border border-outline-strong shadow-sm inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+        <button id="tab-equity-check" type="button" role="tab" aria-selected="false" aria-controls="panel-equity-check" class="min-h-touch-min px-gutter-sm py-gutter-xs rounded-md bg-surface-card text-on-surface font-label text-[13px] leading-tight border border-outline-strong shadow-sm inline-flex flex-col items-center justify-center gap-gutter-xs text-center transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
           <span>Equity Check Form</span>
+        </button>
+        <button id="tab-equity-dashboard" type="button" role="tab" aria-selected="false" aria-controls="teacher-tab-dashboard" class="min-h-touch-min px-gutter-sm py-gutter-xs rounded-md bg-surface-card text-on-surface font-label text-[13px] leading-tight border border-outline-strong shadow-sm inline-flex flex-col items-center justify-center gap-gutter-xs text-center transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+          <span>Equity Dashboard</span>
         </button>
       </nav>
 
@@ -297,6 +322,73 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div id="equity-records-list" class="flex flex-col gap-gutter-md"></div>
         </section>
 
+      </div>
+
+      <!-- SUBTASK 3: EQUITY COMPARISON DASHBOARD TAB -->
+      <div id="teacher-tab-dashboard" role="tabpanel" aria-labelledby="tab-equity-dashboard" hidden class="hidden space-y-4">
+        <!-- Simulated Label & Reading Guide -->
+        <div class="bg-amber-50 border border-amber-300 rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-900">Simulated Equity Dashboard</span>
+            <span class="text-[10px] font-bold bg-amber-200 text-amber-950 px-2 py-0.5 rounded">SAMPLE DATA ONLY</span>
+          </div>
+          <p class="text-xs text-slate-800 leading-relaxed">
+            <strong>How to read this dashboard:</strong> Each card compares simulated aggregate averages by grade and gender across five access measures. An <strong>observed gap</strong> shows where access differs in these sample entries—it does <strong>not</strong> prove why the difference happened or rank any group or student.
+          </p>
+        </div>
+
+        <!-- Grade Filter -->
+        <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
+          <label for="dashboard-grade-filter" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+            Select Grade to Compare:
+          </label>
+          <select id="dashboard-grade-filter" onchange="renderEquityDashboard()"
+            class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-900 bg-slate-50 tap-target">
+          </select>
+        </div>
+
+        <!-- Pattern Legend (No Color Alone) -->
+        <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 flex flex-wrap gap-4 text-xs font-semibold text-slate-700">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-5 h-3.5 rounded-sm bar-girls"></span>
+            <span>Girls (Striped)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-5 h-3.5 rounded-sm bar-boys"></span>
+            <span>Boys (Solid)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-5 h-3.5 rounded-sm bar-other"></span>
+            <span>Other/Combined (Dashed)</span>
+          </div>
+        </div>
+
+        <!-- Visual Comparison Cards for All 5 Measures -->
+        <div id="dashboard-measure-cards" class="space-y-3"></div>
+
+        <!-- Compact Plain Summary Table -->
+        <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-sm space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Plain Comparison Table (Simulated)</h4>
+            <span id="dashboard-table-grade" class="text-[11px] font-bold text-slate-600"></span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b-2 border-slate-300 text-slate-700">
+                  <th class="py-2 pr-2 font-bold">Measure</th>
+                  <th class="py-2 px-1.5 font-bold">Girls</th>
+                  <th class="py-2 px-1.5 font-bold">Boys</th>
+                  <th class="py-2 pl-1.5 font-bold text-right">Gap</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-summary-tbody" class="divide-y divide-slate-200 text-slate-800"></tbody>
+            </table>
+          </div>
+          <p class="text-[11px] text-slate-500 pt-1">
+            * Figures are simulated aggregate entries (group size &ge; 5). Differences highlight areas for teacher review, not automatic judgements.
+          </p>
+        </div>
       </div>
 
     </main>
@@ -551,36 +643,45 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     const tabZoned = document.getElementById("tab-zoned-activities");
     const tabEquity = document.getElementById("tab-equity-check");
+    const tabDashboard = document.getElementById("tab-equity-dashboard");
     const panelZoned = document.getElementById("panel-zoned-activities");
     const panelEquity = document.getElementById("panel-equity-check");
+    const panelDashboard = document.getElementById("teacher-tab-dashboard");
 
     function switchTeacherTab(activeTab) {
-      const isEquity = activeTab === "equity";
-      tabZoned.setAttribute("aria-selected", String(!isEquity));
-      tabEquity.setAttribute("aria-selected", String(isEquity));
+      const tabs = [
+        { key: "zoned", tab: tabZoned, panel: panelZoned },
+        { key: "equity", tab: tabEquity, panel: panelEquity },
+        { key: "dashboard", tab: tabDashboard, panel: panelDashboard },
+      ];
 
       const activeClasses = ["bg-on-surface", "text-surface-card", "border-on-surface"];
       const inactiveClasses = ["bg-surface-card", "text-on-surface", "border-outline-strong", "hover:bg-surface-subtle"];
 
-      if (isEquity) {
-        tabEquity.classList.remove(...inactiveClasses);
-        tabEquity.classList.add(...activeClasses);
-        tabZoned.classList.remove(...activeClasses);
-        tabZoned.classList.add(...inactiveClasses);
-        panelZoned.hidden = true;
-        panelEquity.hidden = false;
-      } else {
-        tabZoned.classList.remove(...inactiveClasses);
-        tabZoned.classList.add(...activeClasses);
-        tabEquity.classList.remove(...activeClasses);
-        tabEquity.classList.add(...inactiveClasses);
-        panelEquity.hidden = true;
-        panelZoned.hidden = false;
+      tabs.forEach(({ key, tab, panel }) => {
+        const isActive = key === activeTab;
+        tab.setAttribute("aria-selected", String(isActive));
+        if (isActive) {
+          tab.classList.remove(...inactiveClasses);
+          tab.classList.add(...activeClasses);
+          panel.hidden = false;
+          panel.classList.remove("hidden");
+        } else {
+          tab.classList.remove(...activeClasses);
+          tab.classList.add(...inactiveClasses);
+          panel.hidden = true;
+          panel.classList.add("hidden");
+        }
+      });
+
+      if (activeTab === "dashboard") {
+        renderEquityDashboard();
       }
     }
 
     tabZoned.addEventListener("click", () => switchTeacherTab("zoned"));
     tabEquity.addEventListener("click", () => switchTeacherTab("equity"));
+    tabDashboard.addEventListener("click", () => switchTeacherTab("dashboard"));
 
     function populateEquitySelect(selectEl, options, placeholder) {
       selectEl.innerHTML = "";
@@ -826,6 +927,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       SIMULATED_RECORDS.equityRecords.unshift(newRecord);
       renderEquityRecordsList();
+      renderEquityDashboard();
 
       document.getElementById("equity-confirm-text").textContent =
         `SIMULATED RECORD SAVED: Equity check for ${newRecord.grade} • ${newRecord.gender} (Group Size: ${newRecord.groupSize}) prepended to Saved Simulated Equity Records.`;
@@ -834,9 +936,149 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       event.target.reset();
     });
 
+    // --- Subtask 3: Equity Comparison Dashboard ---
+    function renderEquityDashboard() {
+      const records = (SIMULATED_RECORDS.equityRecords || []).filter(r => r.isSimulated);
+      const measures = SIMULATED_RECORDS.equityConfig.measures;
+
+      // Populate unique grades that have records
+      const grades = [...new Set(records.map(r => r.grade))];
+      const selectEl = document.getElementById("dashboard-grade-filter");
+      const currentGrade = selectEl.value && grades.includes(selectEl.value)
+        ? selectEl.value
+        : (grades[0] || "");
+
+      selectEl.innerHTML = grades.map(g =>
+        `<option value="${g}" ${g === currentGrade ? "selected" : ""}>${g} (Simulated)</option>`
+      ).join("");
+
+      document.getElementById("dashboard-table-grade").textContent = currentGrade;
+
+      // Helper to compute average per gender for the selected grade
+      const gradeRecords = records.filter(r => r.grade === currentGrade);
+      const avgFor = (gender, measureId) => {
+        const matches = gradeRecords.filter(r => r.gender === gender);
+        if (matches.length === 0) return null;
+        const sum = matches.reduce((acc, item) => {
+          const val = item.measures && item.measures[measureId] !== undefined
+            ? item.measures[measureId]
+            : item[measureId];
+          return acc + Number(val || 0);
+        }, 0);
+        return Math.round((sum / matches.length) * 10) / 10;
+      };
+
+      const cardsEl = document.getElementById("dashboard-measure-cards");
+      const tbodyEl = document.getElementById("dashboard-summary-tbody");
+
+      let cardsHtml = "";
+      let rowsHtml = "";
+
+      measures.forEach(m => {
+        const girlsVal = avgFor("Girls", m.id);
+        const boysVal = avgFor("Boys", m.id);
+        const otherVal = avgFor("Other / Combined", m.id);
+
+        const scaleMax = m.max !== null && m.max !== undefined
+          ? m.max
+          : Math.max(10, girlsVal || 0, boysVal || 0, otherVal || 0);
+
+        const girlsPct = girlsVal !== null ? Math.min(100, Math.round((girlsVal / scaleMax) * 100)) : 0;
+        const boysPct = boysVal !== null ? Math.min(100, Math.round((boysVal / scaleMax) * 100)) : 0;
+        const otherPct = otherVal !== null ? Math.min(100, Math.round((otherVal / scaleMax) * 100)) : 0;
+
+        let gapText = "Need both Girls & Boys entries";
+        let gapShort = "—";
+        if (girlsVal !== null && boysVal !== null) {
+          const diff = Math.round(Math.abs(boysVal - girlsVal) * 10) / 10;
+          if (diff === 0) {
+            gapText = `No gap observed (0 ${m.unit})`;
+            gapShort = `0 ${m.unit}`;
+          } else {
+            const higherGroup = boysVal > girlsVal ? "Boys higher" : "Girls higher";
+            gapText = `Observed gap: ${diff} ${m.unit} (${higherGroup})`;
+            gapShort = `${diff} ${m.unit}`;
+          }
+        }
+
+        const measureHeading = m.title || m.label;
+        const helperText = m.helperNote || m.helper || "";
+        const limitText = m.limitNote || (m.max !== null && m.max !== undefined ? `${m.min}–${m.max} ${m.unit}` : `>= ${m.min} ${m.unit}`);
+
+        cardsHtml += `
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">${measureHeading}</h4>
+                <p class="text-[11px] text-slate-500">${currentGrade} &bull; ${helperText}</p>
+              </div>
+              <span class="text-[10px] font-bold bg-slate-100 border border-slate-300 text-slate-800 px-2 py-0.5 rounded shrink-0">
+                ${gapShort}
+              </span>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <!-- Girls Bar (Striped) -->
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-0.5">
+                  <span>Girls (Striped)</span>
+                  <span>${girlsVal !== null ? `${girlsVal} ${m.unit}` : "Not logged"}</span>
+                </div>
+                <div class="w-full h-3.5 bg-slate-100 rounded-sm overflow-hidden border border-slate-200">
+                  <div class="h-full bar-girls" style="width: ${girlsPct}%"></div>
+                </div>
+              </div>
+
+              <!-- Boys Bar (Solid) -->
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-0.5">
+                  <span>Boys (Solid)</span>
+                  <span>${boysVal !== null ? `${boysVal} ${m.unit}` : "Not logged"}</span>
+                </div>
+                <div class="w-full h-3.5 bg-slate-100 rounded-sm overflow-hidden border border-slate-200">
+                  <div class="h-full bar-boys" style="width: ${boysPct}%"></div>
+                </div>
+              </div>
+
+              ${otherVal !== null ? `
+              <!-- Other / Combined Bar (Dashed) -->
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-0.5">
+                  <span>Other / Combined (Dashed)</span>
+                  <span>${otherVal} ${m.unit}</span>
+                </div>
+                <div class="w-full h-3.5 bg-slate-100 rounded-sm overflow-hidden border border-slate-200">
+                  <div class="h-full bar-other" style="width: ${otherPct}%"></div>
+                </div>
+              </div>` : ""}
+            </div>
+
+            <p class="text-[11px] font-semibold text-slate-800 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+              ${gapText} — <span class="font-normal text-slate-600">Simulated note (${limitText}).</span>
+            </p>
+          </div>
+        `;
+
+        rowsHtml += `
+          <tr>
+            <td class="py-2 pr-2 font-semibold">${measureHeading.replace(/Measure \d+ — /, "")}</td>
+            <td class="py-2 px-1.5">${girlsVal !== null ? `${girlsVal} ${m.unit}` : "—"}</td>
+            <td class="py-2 px-1.5">${boysVal !== null ? `${boysVal} ${m.unit}` : "—"}</td>
+            <td class="py-2 pl-1.5 text-right font-bold">${gapShort}</td>
+          </tr>
+        `;
+      });
+
+      cardsEl.innerHTML = cardsHtml;
+      tbodyEl.innerHTML = rowsHtml;
+    }
+
+    window.renderEquityDashboard = renderEquityDashboard;
+
     renderTeacherView();
     renderEquityFormFields();
     renderEquityRecordsList();
+    renderEquityDashboard();
   </script>
 
 
