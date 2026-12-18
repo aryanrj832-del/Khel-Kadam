@@ -389,6 +389,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             * Figures are simulated aggregate entries (group size &ge; 5). Differences highlight areas for teacher review, not automatic judgements.
           </p>
         </div>
+
+        <!-- SUBTASK 4: RULE-BASED ACTION PROMPTS FOR TEACHER REVIEW -->
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider">
+                Action Prompts for Teacher Review
+              </h4>
+              <p class="text-[11px] text-slate-600 mt-0.5">
+                Rule-based suggestions triggered by gaps in the <strong>simulated</strong> records above. These are starting points for review—not guaranteed fixes or real school findings.
+              </p>
+            </div>
+            <span class="text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded shrink-0">
+              SIMULATED
+            </span>
+          </div>
+
+          <!-- Action cards render here dynamically -->
+          <div id="dashboard-action-prompts" class="space-y-3"></div>
+        </div>
       </div>
 
     </main>
@@ -1071,9 +1091,122 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       cardsEl.innerHTML = cardsHtml;
       tbodyEl.innerHTML = rowsHtml;
+
+      renderEquityActions(currentGrade);
+    }
+
+    // Track teacher edits & review status in local session state
+    const teacherActionState = {};
+    const ACTION_KEY_BY_MEASURE = {
+      playgroundSpaceAccessPct: "spaceAccess",
+      equipmentAccessPct: "equipmentAccess",
+      avgActivityMins: "activityTime",
+      leadershipTurns: "leadershipTurns",
+      competitionAccessPct: "competitionAccess",
+    };
+
+    function renderEquityActions(currentGrade) {
+      const records = (SIMULATED_RECORDS.equityRecords || []).filter(r => r.isSimulated && r.grade === currentGrade);
+      const measures = SIMULATED_RECORDS.equityConfig.measures;
+      const rules = SIMULATED_RECORDS.equityActions || {};
+      const container = document.getElementById("dashboard-action-prompts");
+      if (!container) return;
+
+      const avgFor = (gender, measureId) => {
+        const matches = records.filter(r => r.gender === gender);
+        if (matches.length === 0) return null;
+        const sum = matches.reduce((acc, item) => {
+          const val = item.measures && item.measures[measureId] !== undefined
+            ? item.measures[measureId]
+            : item[measureId];
+          return acc + Number(val || 0);
+        }, 0);
+        return Math.round((sum / matches.length) * 10) / 10;
+      };
+
+      let html = "";
+      let triggeredCount = 0;
+
+      measures.forEach(m => {
+        const rule = rules[m.id] || rules[ACTION_KEY_BY_MEASURE[m.id]];
+        if (!rule) return;
+
+        const girlsVal = avgFor("Girls", m.id);
+        const boysVal = avgFor("Boys", m.id);
+        if (girlsVal === null || boysVal === null) return;
+
+        const diff = Math.round(Math.abs(boysVal - girlsVal) * 10) / 10;
+        if (diff < rule.threshold) return; // Only show prompt when simulated gap meets threshold
+
+        triggeredCount++;
+        const lowerGroup = girlsVal < boysVal ? "Girls" : "Boys";
+        const key = `${currentGrade}__${m.id}`;
+        const saved = teacherActionState[key] || { text: rule.defaultText, reviewed: false };
+        const measureShortName = (m.title || m.label).replace(/Measure \d+ — /, "").replace(/ \(.*\)/, "");
+
+        html += `
+          <div class="bg-slate-50 border border-slate-300 rounded-xl p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-700 bg-slate-200 px-2 py-0.5 rounded">
+                  ${measureShortName} &bull; ${currentGrade}
+                </span>
+                <h5 class="text-sm font-bold text-slate-900 mt-1">${rule.title}</h5>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded border shrink-0 ${
+                saved.reviewed
+                  ? "bg-emerald-100 text-emerald-900 border-emerald-300"
+                  : "bg-amber-50 text-amber-900 border-amber-300"
+              }">
+                ${saved.reviewed ? "&#10003; Reviewed" : "For Review"}
+              </span>
+            </div>
+
+            <!-- Explicit explanation of WHY this prompt appeared -->
+            <p class="text-xs text-slate-700 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5">
+              <strong>Why shown:</strong> Simulated records for <strong>${currentGrade}</strong> show a gap of <strong>${diff} ${m.unit}</strong> (rule threshold: &ge; ${rule.threshold} ${m.unit}; lower in <em>${lowerGroup}</em> sample entry). Review context on the ground before deciding.
+            </p>
+
+            <!-- Editable action text -->
+            <div>
+              <label for="action-text-${key}" class="block text-[11px] font-bold text-slate-600 mb-1">
+                Editable Action Note (Teacher Review):
+              </label>
+              <textarea id="action-text-${key}" rows="2"
+                class="w-full text-xs text-slate-900 bg-white border border-slate-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              >${saved.text}</textarea>
+            </div>
+
+            <button onclick="saveTeacherActionReview('${key}', '${currentGrade}')"
+              class="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2.5 rounded-lg tap-target transition">
+              ${saved.reviewed ? "Update Reviewed Note (Simulated)" : "Save Edit &amp; Mark Reviewed"}
+            </button>
+          </div>
+        `;
+      });
+
+      if (triggeredCount === 0) {
+        html = `
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-600">
+            No simulated gaps met the action thresholds for <strong>${currentGrade}</strong> yet. Add or adjust simulated entries in the Equity Check Form to test rule triggers.
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function saveTeacherActionReview(key, currentGrade) {
+      const textarea = document.getElementById(`action-text-${key}`);
+      teacherActionState[key] = {
+        text: textarea ? textarea.value.trim() : "",
+        reviewed: true
+      };
+      renderEquityActions(currentGrade);
     }
 
     window.renderEquityDashboard = renderEquityDashboard;
+    window.saveTeacherActionReview = saveTeacherActionReview;
 
     renderTeacherView();
     renderEquityFormFields();

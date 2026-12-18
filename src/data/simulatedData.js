@@ -322,6 +322,36 @@ export const SIMULATED_RECORDS = {
       },
     },
   ],
+
+  // Rule-based action prompts linked to each of the 5 equity measures
+  // Kept separate from UI markup so thresholds and action text are easy to edit.
+  equityActions: {
+    spaceAccess: {
+      threshold: 10, // Triggers when simulated gap >= 10%
+      title: "Rotate Playground Zone Access",
+      defaultText: "Split the courtyard into 4 zones and rotate Zone 1–2 access across groups each PE period so everyone gets open space."
+    },
+    equipmentAccess: {
+      threshold: 10,
+      title: "Share Equipment in Small Groups",
+      defaultText: "Use a simple rotation or pair-share rule for balls and Lagori stones so each group holds gear during every round."
+    },
+    activityTime: {
+      threshold: 5, // Triggers when simulated gap >= 5 mins
+      title: "Protect Active Movement Time",
+      defaultText: "Switch waiting-in-line games to continuous zero-elimination play (e.g., chalk grid or side zones) to keep more students moving."
+    },
+    leadershipTurns: {
+      threshold: 2, // Triggers when simulated gap >= 2 turns
+      title: "Rotate Captain & Referee Turns",
+      defaultText: "Use a weekly turn list to rotate captain, scorekeeper, and zone-referee roles across different groups."
+    },
+    competitionAccess: {
+      threshold: 10,
+      title: "Balance Match & Game Entry",
+      defaultText: "Run short mixed inter-zone rounds or friendly class matches so groups who play fewer official games get equal turn chances."
+    }
+  },
 };
 
 // --- Helper Selectors for Role Flows ---
@@ -358,6 +388,7 @@ export function getRoleFlowPayload(role, gradeBandId = "4-6") {
         cohortProgress: scoped.progress,
         equityConfig: SIMULATED_RECORDS.equityConfig,
         equityRecords: SIMULATED_RECORDS.equityRecords,
+        equityActions: SIMULATED_RECORDS.equityActions,
       };
 
     case "leader":
